@@ -101,7 +101,7 @@ The star * symbol is meaning the feature is implementing at that version.
   remove PII
   add dummy SW security for social key
 
-## Ver:2 , support ZKMS
+## Ver: 2 , support ZKMS
 ### 2.0.0 , ZKMS_ver= 2.0.0
    start to support ZKMS
 
@@ -120,7 +120,7 @@ The star * symbol is meaning the feature is implementing at that version.
 ### 2.2.2 (0.0005.01000038)
    update for social key TEE
 
-## Ver:3 , release to GitHub
+## Ver: 3 , release to GitHub
 ### 3.0.0
    Upload to GitHub
 
