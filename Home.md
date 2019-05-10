@@ -4,7 +4,7 @@ Integration guide for creating a wallet using Zion Key Management APIs
 
 # 1. Introduction
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA (Zion Key Management API) is a SDK which allows users to control the seed more safety. Currently, HTC Exodus’s build-in Zion Vault App has been applied ZKMA, all the secure operation (enter pin, show seed, sign transaction) will be operated on the trust OS and all secure data will not be exposed on android world.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA (Zion Key Management API) is a SDK which provides a way for developer to control the seed safety. Currently, HTC Exodus’s build-in Zion Vault App has been applied ZKMA, all the secure operation (enter pin, show seed, sign transaction) will be operated on the trust OS and all secure data will not be exposed on android world.
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/1.png" align="middle" width="700"></p>
     
 <p align="center"> <b>Figure 1. ZKMA API call flow</b></p>
