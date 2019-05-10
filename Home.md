@@ -116,7 +116,7 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
         
      1.2.1 (0.0004.01000006)
 
-For example, 1.1.0 (0.0003.01010001) is one of the version TAG in history.txt.
+For example, 1.1.0 (0.0003.01010001) is one of the version TAG in https://github.com/htczion/ZKMA/wiki/History.
 
 &nbsp;&nbsp;&nbsp;&nbsp;`1.1.0` is ZKMA version which depending on ZKMA.AAR update
 
@@ -131,6 +131,8 @@ For example, 1.1.0 (0.0003.01010001) is one of the version TAG in history.txt.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01010001: A HEX format number which is meaning currentTzapiVer in ROM.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If this field is empty like 1.1.2, it is meaning ZKMA is compatible with the previous version, and don’t need to ROM update.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Since ZKMA is also built-in Zion Vault App, ZKMS_ver=2.0.0 is meaning the dependency between Zion Vault App and App compiled with ZKMS library.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/4.png" align="middle" width="700"></p>
     <p align="center"> <b>
