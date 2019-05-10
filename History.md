@@ -144,4 +144,4 @@ The star * symbol is meaning the feature is implementing at that version.
    Support readTzDataSet/writeTzDataSet error handling
 
 ### 3.2.0 (0.0005.01000038)
-   Release to GitHub
+   Open source on GitHub
