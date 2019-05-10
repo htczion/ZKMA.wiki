@@ -24,15 +24,7 @@ HTC Zion Vault App| Unnecessary  |  Mandatory |   |
 
 Any collaborator can get the latest ZKMA library at https://github.com/htczion/ZKMA/releases .
   
- ## 1.2 ZKMA SDK document
-
-The developer can find all ZKMA information for development in the release document files.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/3.png" align="middle" width="700"></p>
-   <p align="center"> <b>
-   Figure 3. ZKMA document</b></p>
-
-## 1.3 API execution result
+## 1.2 API execution result
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Most of methods in ZKMA can return a result value, and you can find the definitions in RESULT class. If method can’t work properly, please check the return value of RESULT class.
 
