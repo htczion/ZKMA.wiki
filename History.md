@@ -1,6 +1,6 @@
 The star * symbol is meaning the feature is implementing at that version.
 
-## Ver:1 , initial
+## Ver: 1 , initial
 ### 1.0.1 (0.0001.01000000)
   a. Add following APIs
 	getInstance
