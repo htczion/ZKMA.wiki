@@ -50,12 +50,6 @@ compile(name:'ZKMA-release', ext:'aar')
 
 ```
 
-## 2.3 Build your wallet APP
-
-Press the “Make project” button or following command below to build your APP
-
-    ./gradlew assembleRelease
-
 # 3. Build-up your wallet steps by steps
 ## 3.1 Acquire ZKMA manager instance
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The HTC wallet SDK manager is an agent which wraps all seed operations, you must get the instance (singleton) before do any operation related to seed access.
