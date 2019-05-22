@@ -22,7 +22,7 @@ HTC Zion Vault App| Unnecessary  |  Mandatory |   |
 
 ## 1.1 Get ZKMA files at GitHub
 
-Any collaborator can get the latest ZKMA library at https://github.com/htczion/ZKMA/releases .
+Any collaborator can get the latest ZKMA .AAR library at https://github.com/htczion/ZKMA/releases .
   
 ## 1.2 API execution result
 
