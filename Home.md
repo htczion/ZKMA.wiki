@@ -94,6 +94,7 @@ HtcWalletSdkManager mHtcWalletSdkManager = HtcWalletSdkManager.getInstance();
 ```
 To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
 
+### Compatibility:  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For ZKMA and ROM compatibility, README.md described each ZKMA version and its compatible with ApiVersion in ROM as the format below.
 
     
