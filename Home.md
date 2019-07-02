@@ -685,7 +685,7 @@ public class MainActivity extends AppCompatActivity {
     HtcWalletSdkManager mZKMA;
     int intValue = RESULT.UNKNOWN;
     String mZKMA_version;
-    String mStrApiVersion;
+    String mApi_Version;
     long uid;
     String wallet_name = "testZKMA";
     String sha256 = "24681012579";
@@ -719,7 +719,7 @@ public class MainActivity extends AppCompatActivity {
                 // 1-1. init
                 intValue = mZKMA.init(getApplicationContext());
                 // 1-2. getApiVersion
-                mStrApiVersion = mZKMA.getApiVersion();
+                mApi_Version = mZKMA.getApiVersion();
                 // 1-3. register
                 uid = mZKMA.register(wallet_name, sha256);
                 // 1-4. call ZKMA APIs, ex: create Seed
