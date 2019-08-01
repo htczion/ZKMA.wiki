@@ -4,12 +4,12 @@ Integration guide for creating a wallet using Zion Key Management APIs
 
 # 1. Introduction
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA (Zion Key Management API) is a SDK which provides a way for developer to control the seed safety. Currently, HTC Exodus’s build-in Zion Vault App has been applied ZKMA, all the secure operation (enter pin, show seed, sign transaction) will be operated on the trust OS and all secure data will not be exposed on android world.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA (Zion Key Management API) is a service which provides a way for developers to manage seed security built into HTC EXODUS devices, which integrates Zion protection. All secure operations (input pin, display seed, sign transaction…) will be performed by the trusted OS and no secure data exposed to the rest of Android.
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/1.png" align="middle" width="700"></p>
     
 <p align="center"> <b>Figure 1. ZKMA API call flow</b></p>
   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Depending your purpose, ZKMA can support the caller to call ZKMA APIs directly or bind service which is ZKMS of HTC Zion Vault. For performance, our suggestion is you can call ZKMA by ZKMA.aar. Another way which is ZKMS can be used for reducing your APK size. This document will focus on ZKMA API call flow via ZKMA.aar.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA APIs can be called directly or bound as ZKMS of HTC Zion Vault. For performance, our suggestion is you can call ZKMA by ZKMA.aar. Another way which is ZKMS can be used for reducing your APK size. This document will focus on ZKMA API call flow via ZKMA.aar.
 
 |   | ZKMA  | ZKMS  |
 |:-:|:-:|:-:|
@@ -18,23 +18,24 @@ File Size| 7 MB~  | 20 KB~  |   |
 Architecture| Direct call API via ZKMA library  | Call API via ZKMS service  |   |
 HTC Zion Vault App| Unnecessary  |  Mandatory |   |
 
-<b>Table 1. A comparison between ZKMA and ZKMS library</center></b>
+<b>Table 1. A comparison between ZKMA and ZKMS libraries</center></b>
 
 ## 1.1 Get ZKMA files at GitHub
 
-Any collaborator can get the latest ZKMA .AAR library,also named as HtcWalletSDK-Htc_partner1-release.aar, at https://github.com/htczion/ZKMA/releases .
+Any collaborator can get the latest ZKMA .AAR library — HtcWalletSDK-Htc_partner1-release.aar — from https://github.com/htczion/ZKMA/releases .
   
 ## 1.2 API execution result
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Most of methods in ZKMA can return a result value, and you can find the definitions in RESULT class. If method can’t work properly, please check the return value of RESULT class.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Most functions in ZKMS return a value. Definitions are listed in the RESULT class. If a function doesn't seem to work, please check the return value in the RESULT class.
+Return value definitions can be found at [RESULT.java](https://github.com/htczion/ZKMA/blob/master/HtcWalletSDK/src/main/java/com/htc/htcwalletsdk/Export/RESULT.java)
 
 # 2. Environment setup
 
-ZKMA packaged as an AAR file that can be imported to your android App project easily.
+ZKMA is packaged as an AAR file that can be imported into any android app project.
 
-## 2.1  Put ZKMA.AAR to lib folder
+## 2.1  Place ZKMA.AAR in lib folder
 
-Copy this .AAR file to your APP project lib path
+Copy this .AAR file to your app project lib path:
 
     <Project Name>\app\libs\ZKMA-release.aar
 ## 2.2 Config and Sync your build.gradle
@@ -50,9 +51,16 @@ compile(name:'ZKMA-release', ext:'aar')
 
 ```
 
-# 3. Build-up your wallet steps by steps
+## 2.3 Build your wallet app
+
+Press the “Make project” button or run the command below to build your app:
+```java
+    ./gradlew assembleRelease
+```
+
+# 3. Build your wallet steps by steps
 ## 3.1 Acquire ZKMA manager instance
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The HTC wallet SDK manager is an agent which wraps all seed operations, you must get the instance (singleton) before do any operation related to seed access.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The HTC wallet SDK manager is an agent which wraps all seed operations. You must get the instance (singleton) before performaning any operation related to seed access.
 
 ```java
 HtcWalletSdkManager mHtcWalletSdkManager = HtcWalletSdkManager.getInstance();
@@ -60,7 +68,7 @@ HtcWalletSdkManager mHtcWalletSdkManager = HtcWalletSdkManager.getInstance();
 
 ## 3.2 Initialize ZKMA
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initialization operation is to prepare all the necessary materials and make sure that all API function calls can work well. For example, if you got RESULT.E_SDK_SERVICE_TOO_OLD during initialing, it means system service is too old to run, please inform user to do the ROM update first, otherwise all API will give you a fail result and RuntimeException.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initialization prepares all resources and verifies that API function calls work correctly. For example, RESULT.E_SDK_SERVICE_TOO_OLD during initialization means the system service is too old to run, and to prompt the user to do a ROM update. Otherwise all APIs will return a failure or RuntimeException.
 ```java
   mHtcWalletSdkManager = HtcWalletSdkManager.getInstance();
 
@@ -92,10 +100,10 @@ HtcWalletSdkManager mHtcWalletSdkManager = HtcWalletSdkManager.getInstance();
 
 }
 ```
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
 ### Compatibility:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For ZKMA and ROM compatibility, README.md described each ZKMA version and its compatible with ApiVersion in ROM as the format below.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compatibility between ZKMA versions and ROM ApiVersion is described in README.md in the following format.:
 
     
 
@@ -111,68 +119,77 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
         
      1.2.1 (0.0004.01000006)
 
-For example, 1.1.0 (0.0003.01010001) is one of the version TAG in README.md.
+    2.0.0 , ZKMS_ver= 2.0.0
 
-&nbsp;&nbsp;&nbsp;&nbsp;`1.1.0` is ZKMA version which depending on ZKMA.AAR update
+For example, 1.1.0 (0.0003.01010001) can be broken down like this:
 
-&nbsp;&nbsp;&nbsp;&nbsp;`0.0003.01010001` is a combo Api version which depending on ROM update.
+&nbsp;&nbsp;&nbsp;&nbsp;`1.1.0` indicates ZKMA version based on the ZKMA.AAR version.
 
-&nbsp;&nbsp;&nbsp;&nbsp;About the combo Api version, it can be separate as three number as below.
+&nbsp;&nbsp;&nbsp;&nbsp;`0.0003.01010001` indicates the combined API version based on the ROM version.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0: is HW wallet.
+&nbsp;&nbsp;&nbsp;&nbsp;The combined API version number can be further divided into three numbers and read as follows:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0003: A HEX format number which is meaning currentServiceVer in ROM.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0: The HW wallet.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01010001: A HEX format number which is meaning currentTzapiVer in ROM.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0003: A hexadecimal number referring to the ROM currentServiceVer.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If this field is empty like 1.1.2, it is meaning ZKMA is compatible with the previous version, and don’t need to ROM update.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01010001: A hexadecimal number referring to the ROM currentTzapiVer.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Since ZKMA is also built-in Zion Vault App, ZKMS_ver=2.0.0 is meaning the dependency between Zion Vault App and App compiled with ZKMS library.
+`ZKMS_ver= 2.0.0` indicates the supported ZKMS version.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the combined API version field is empty, such as the listing for ZKMA 1.1.2, it means the ZKMA is compatible with the previous version, and no ROM update is necessary.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMS is a service based on ZKMA. As such, the ZKMS version shouldn't be lower than the ZKMA version otherwise ZKMS will return the E_ZKMA_TOO_OLD error.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/4.png" align="middle" width="700"></p>
     <p align="center"> <b>
    Figure 4. Init API check sequence</b></p>
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To check Trust Zone compatibility of the ROM, the init API sequence will check minServiceVer and minTzApiVer. If the ROM is too old, ZKMS will return either E_SDK_ROM_SERVICE_TOO_OLD or E_SDK_ROM_TZAPI_TOO_OLD to the caller.
+
+
  ## 3.3 Get ZKMA version and API version
-Using getModuleVersion method, you can get the current ZKMA version.
+The current ZKMA version of the HTC Zion Vault app can be gotten with getModuleVersion().
 
  ```java
  String SdkVersion= mHtcWalletSdkManager.getModuleVersion();
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Another version is Api Version which means the Api level supported by your current Exodus hardware device. If API level is small than the minimal Api version defined in ZKMA, App should show a dialog to prompt the user to update ROM.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;API version information is distinct, and refers to the API level supported by your current EXODUS device hardware. If the API version is lower than the minimum defined by ZKMA, the app should show a dialog to prompt the user to update ROM.
 
   ```java
   String apiVersion= mHtcWalletSdkManager.getApiVersion();
 ```
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You can get more ZKMA information via getExportFields method, such as bTZ_support, minServiceVer, minTzApiVer… by getExportFields method.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You can get more ZKMA information with getExportFields(). Support includes but is not limited to bTZ_support, minServiceVer, minTzApiVer, etc.
 
   ```java
   ExportFields mExportFields= mHtcWalletSdkManager.getExportFields();
 ```
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
+
 ## 3.4 Check your device
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For security, ZKMA is not support the rooted S-ON device. If ZKMA detected this situation, it will return an ERROR code which is RESULT.E_TEEKM_TAMPERED to the developers. isRooted method is for the developer to check if the device rooted anytime.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For security, ZKMA does not support rooted S-ON devices. If ZKMS detects this situation, it will return the error RESULT.E_TEEKM_TAMPERED to the developers. isRooted() allows the developer to check if the device rooted at any point.
 
    ```java
    int isRooted(); // 0: not root yet(RESULT.NOT_ROOTED), others: rooted or other errors
 ```
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the Trust Zone blocked UI thread, the developer must call this API in a background thread.
 ## 3.5 Register your wallet
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Using register method to acquire a unique id, this id is to tell the ZKMA manager who is the target caller to request seed operations, we can treat this id as a wallet's identity. Also you can register more times to generate different wallet id if your Wallet App will need to control multiple seed.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA uses unique IDs to distinguish between callers of seed operations. These IDs are generated by register(). If there is any change in the parameters wallet_name or value, a new UID will be generated. This allows apps requiring multiple seeds to adjust the value parameter to get multiple IDs allowing access to different seeds.
 
   ```java
   long unique_id = mHtcWalletSdkManager.register(wallet_name, sha256);
 ```
-If unique_id is 0 that means the registration is failed, and the wallet_name max length is 32 char.
+If unique_id returns 0, registration has failed. Additionally, a wallet_name cannot be more than 32 characters.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To prevent from the trust zone blocked UI thread, the developer must call this method at background thread.
-## 3.6 Create a new seed for your wallet
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To prevent the Trust Zone blocked UI thread, the developer must call this API in a background thread.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the user has not used cryptocurrency before, he will need a new wallet, the createSeed method will help to do this. After invoke this function, user will be asked to input passcode, the passcode is very important, because any methods which related to seed will all need user to input passcode.
+## 3.6 Creating a new seed for your wallet
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Once the passcode has setup completed, the user will be asked to write down 12 words (we call this “recovery phrase”), recovery phrase is also import too, in order to prevent from miss recording, this method requests user to input recovery phase to confirm the correctness of 12 words recovery phrase.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the user has not used cryptocurrency before, they will need to create a new wallet and generate new seeds. createSeed() has been provided for this purpose. After invoking this function, the user will be prompted to set a passcode. Any seed-related function will prompt the user for this passcode.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Once passcode setup is complete, the user will be asked to write down 12 words that represent their cryptographic seed (we call this the “12-word recovery phrase”). To ensure the user has accurately recorded the 12-word recovery phrase, they will be prompted to re-enter for confirmation before continuing.
 
   ```java
   int result = mHtcWalletSdkManager.createSeed(unique_id);
@@ -180,36 +197,38 @@ If unique_id is 0 that means the registration is failed, and the wallet_name max
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/5.png" align="middle" width="700"></p>
     <p align="center"> <b>
-   Figure 5. A guide to show the security UI for user to create a new seed </b></p>
+   Figure 5. Seed creation process from the perspective of the user</b></p>
    
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the Trust Zone blocked UI thread, the developer must call this API in a background thread.
 
-## 3.7 Restore an existing seed for your wallet
+## 3.7 Restoring an existing seed for your wallet
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the user has used cryptocurrency before, he may want to restore an existing wallet instead of creating a new one. The restoreSeed method provides the way for this, so that user just need to type 12 words recovery phrase to restore his wallet. In following steps, user will be asked to setup passcode again.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the user has used cryptocurrency before, they may wish to restore an existing wallet instead of creating a new one. This capability is provided by restoreSeed(). The user need only enter their 12-word recovery phrase to restore their wallet. Users will also be prompted to set a passcode.
 
   ```java
   int result = mHtcWalletSdkManager.restoreSeed(unique_id);
 ```
 
-Guide the user to input 12 words
+Prompt the user to enter their 12-word recovery phrase
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/6.png" align="middle" width="700"></p>
     <p align="center"> <b>
-   Figure 6. A guide to show the security UI for user to restore their seed </b></p>
+   Figure 6. Seed restoration process from the perspective of the user</b></p>
    
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
-## 3.8 Check whether wallet seed has already existed or not.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;In some use cases, wallet app needs to guide the user to create a new wallet, restore an existing wallet, or simply let the user see the current wallet details. We can use this method to check the seed status of wallet. If the seed does not exist, it means that the user has not setup wallet completely, so it is a good decision to guide the user to create or restore his wallet.
+## 3.8 Checking for an existing seed
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;An app needs to be able to distinguish between use cases where the user needs to create a new wallet, restore an existing wallet, or let the user check current wallet details. This function can be used to check if the device has an existing seed and wallet. If there is no preexisting seed, the user has not completed wallet setup. Users should be prompted to create a wallet or restore an existing one.
 
   ```java
   int result = mHtcWalletSdkManager.isSeedExists(unique_id);
 ```
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
-## 3.9 Show the seed of your wallet
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When create a new wallet, the user will be asked to write down 12 words recovery phrase. If the user forgot the recovery phrase, wallet app could use this method to display the recovery phrase again to let user have a chance to write down the it again.
+## 3.9 Displaying the wallet seed
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When creating a new wallet, the user will be prompted to write down their 12-word recovery phrase. If the user has lost their recovery phrase, the wallet app can use this function to display the recovery phrase again so that the user can record it in a safe place.
 
   ```java
   int result = mHtcWalletSdkManager.showSeed(unique_id);
@@ -217,13 +236,15 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/7.png" align="middle" width="700"></p>
  <p align="center"> <b>
-   Figure 7. Show the security UI for user to show their seed </b></p>
+   Figure 7. Trusted UI for the user to check their seed</b></p>
    
 
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
-## 3.10 Retrieves the public key of seed of wallet for generating account address.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA does not provide a way to get the cryptocurrency account address. Because there are too many cryptocurrency types, each coin type may have a different algorithm to generate its coin address. ZKMA provides a way to retrieve the public key. Once the public key is obtained, you can generate the cryptocurrency account address by yourself.
+## 3.10 Retrieving the public key from a wallet seed to generate an account address
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Because different types of crypto currency have different algorithms to generate the wallet address, ZKMS does not provide a way to retrieve an account address. Instead, it provides a way to retrieve the public key. Once the key is obtained, apps can generate their own account addresses.
+
 ```java
     // A holder for store your key
     
@@ -241,13 +262,13 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
     
     receivePublicKeyHolder = mHtcWalletSdkManager.getReceivePublicKey(unique_id, coin_type, keyIdx);
 ```
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
-## 3.11 Sign your transaction
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
+## 3.11 Signing your transaction
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Wallet App could use this method to transfer cryptocurrency to others account address, user will be asked to input the correct passcode before execute the sign operation. Note: Signing operation will not upload the transaction on chains. You must upload it by yourself.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Wallet apps can use this function to transfer crytocurrency to other account addresses. Users are prompted for their passcode before executing the sign operation. Note: Signing operation will not upload the transaction on chains. Your app must upload it on its own.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If you got seed and public key both, you can start to sign a transaction by your coin type. To sign a transaction, you will need to provide a JSON data format included all raw transaction data for signTransaction method, and then the signed raw transaction data bytes will be returned by the byteArrayHolder parameter.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;With the seed and public key, you can sign transactions as appropriate for your coin type. To sign a transaction, you will need to pass data in the JSON format - including all raw transaction data for signTransaction(). Signed raw transaction data bytes will be returned by the byteArrayHolder parameter.
 ```java
     int result = mHtcWalletSdkManager.signTransaction(unique_id, coin_type, rates, strJson, byteArrayHolder);
 
@@ -272,7 +293,8 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
     }
 ```
 
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
+
 ```js
     // A bitcoin JSON sample
     
@@ -455,15 +477,15 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
     }
 ```
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/8.png" align="middle" width="700"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/all_signTransaction.png" align="middle" width="700"></p>
     <p align="center"> <b>
    Figure 8. Show the security UI for sign a transaction with BTC/LTC/ETH coin type </b></p>
    
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-**Sign transaction for Ethereum ERC20:**
+**Signing a transaction for Ethereum ERC20:**
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC20 secure UI, the parameters of extra tag can be used for customizing the icon, background color, token name, display full name of token, amount decimal for secure UI. For example, if I assign my parameters of extra tag as following JSON data format, and then the secure UI will show UI as these parameters.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the Ethereum ERC20 Trusted UI, the parameters of extra tag can be used for customizing the icons, background color, token name, full display name of token, and number of decimal places for the Trusted UI. The example below illustrates the extra tag with JSON data that will display corresponding content in the Trusted UI.
 ```js
 {
 
@@ -508,19 +530,19 @@ To prevent Trust Zone blocked UI thread, the developer must call this API in bac
 ```
 The parameters of extra tag are specific as:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data, the icon is png file format and don’t exceed 144 X 144 pixels, please convert to HEX String before put on json field.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data. The icon should be in PNG format, and no larger than 144 X 144 pixels. Must be converted to HEX String before being passed to the JSON field.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_symbol: ERC20 token name
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_displayname: full display name of ERC20 token
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_decimal: A number divider for display (each token has its decimal define, please must fill the correct decimal of target token)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_decimal: Number of decimal places to display. The correct number of decimal places for the target token is required. All tokens have their own specifications for decimal places.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/9.png" align="middle" width="700"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/9.png" align="middle" width="280"></p>
     <p align="center"> <b>
    Figure 9. Show the security UI with ERC20 extra tag for sign a transaction </b></p>
    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC20 smart contract methods](https://theethereum.wiki/w/index.php/ERC20_Token_Standard), ZKMA support ERC20 transfer method with data parsing, for other methods, sign TUI just showing unknown method with raw HEX data for user confirming.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC20 smart contract methods](https://theethereum.wiki/w/index.php/ERC20_Token_Standard), ZKMA supports the ERC20 transfer function with data parsing. For other functions, the trusted UI will show an unknown function with raw HEX data for user confirmation.
 ```js
 contract ERC20Interface {
 
@@ -545,8 +567,9 @@ contract ERC20Interface {
 
 }
 ```
-**Sign transaction for Ethereum ERC721:**
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC721, the parameters of extra tag can be used for customizing the icon, full name of ERC721 token for secure UI. Unlike ERC20, erc_flag and erc20_symbol of ERC721 tag can’t be used for customizing the secure UI. For secure UI display, erc_flag must be “721” and erc20_symbol must be "ERC-721". For example, if I assign my parameters of extra tag as following JSON data format, and then the secure UI will show UI as these parameters.
+**Signing Ethereum ERC721 transactions:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC721, the parameters of extra tag can be used to customize the icon and the full name of ERC721 token in the Trusted UI. Unlike ERC20, the erc_flag and erc20_symbol for the ERC721 tag can’t be used for customization. For the Trusted UI, erc_flag must be set to “721” and erc20_symbol must be set to "ERC-721". The following example demonstrates parameters in JSON format corresponding to the Trusted UI output in the figure below.
 ```js
 {
 
@@ -585,28 +608,30 @@ contract ERC20Interface {
 }
 ```
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/10.png" align="middle" width="700"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/10.png" align="middle" width="280"></p>
     <p align="center"> <b>
-   Figure 10. Show the security UI with ERC721 extra tag for sign a transaction </b></p>
+   Figure 10. Trusted UI for signing an ERC721 transaction </b></p>
    
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC721 smart contract methods](http://erc721.org/), ZKMA only support ERC20 transfer method now. For those data format not supported by ZKMA, sign TUI just showing unknown method with raw HEX data for user confirming
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC721 smart contract methods](http://erc721.org/), ZKMA only supports the ERC20 transfer method now. For data formats not supported by ZKMA, the Trusted UI signature screen shows an unknown method with raw HEX data for the user to confirm.
+   
+## 3.12  Clearing the current seed from your wallet
 
-## 3.12  Clear current seed of your wallet
 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the user wants to create a new wallet, an app needs to clear current wallet first. Clearing the current wallet completely is necessary for its continued security. To that end, clearSeed() will clear all secure data related to the current wallet.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the user want to create another new wallet, the wallet App needs to clear current wallet first, because it is an important thing to protect the previous wallet, the clearSeed method will clear all secure data which related to current wallet.
 ```java
 int result = mHtcWalletSdkManager.clearSeed(unique_id);
 ```
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/11.png" align="middle" width="700"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/11.png" align="middle" width="280"></p>
     <p align="center"> <b>
-   Figure 11. Show the security UI for clear an existing seed</b></p>
+   Figure 11. Trusted UI for clearing an existing seed.</b></p>
    
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-## 3.13 Change the passcode
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When you create a new wallet or restore an existing wallet, you will be asked to create the passcode to protect the seed access, once you think the passcode is not good enough and would like to use another passcode, this method will help to do this.
+## 3.13 Changing the passcode
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When you create a new wallet or restore an existing wallet, you will be asked to create the passcode to protect seed access. If it is decided that a passcode is inadequate or otherwise needs to be changed, the following function can be used:
 
 ```java
 int result = mHtcWalletSdkManager.changePIN(unique_id);
@@ -614,42 +639,48 @@ int result = mHtcWalletSdkManager.changePIN(unique_id);
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/12.png" align="middle" width="700"></p>
     <p align="center"> <b>
-   Figure 12. Show the security UI for user to change their PIN code</b></p>
+   Figure 12. Trusted UI prompting the user to change their passcode</b></p>
    
 
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
-## 3.14 Confirm the passcode
-Any PIN confirm action will also show a security UI for user to input PIN.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
+
+## 3.14 Passcode confirmation
+confirmPIN() can be used to prompt for passcode confirmation at any time through the Trusted UI.
 ```java
 int result = mHtcWalletSdkManager.confirmPIN(unique_id, resId = 3);
 ```
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/13.png" align="middle" width="700"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/13.png" align="middle" width="280"></p>
    <p align="center"> <b>
    Figure 13. Show the security UI for user to confirm their PIN code</b></p>
    
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-## 3.15 Unregister your wallet
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Using unregister method to release the acquired unique id, and it will also release the seed data which stored by ZKMA. If this method is called, the seed data will be cleared also.
+## 3.15 Unregistering your wallet
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unregister() releases the unique id, and it will also release seed data stored by ZKMA. If this function is called, the seed data will also be cleared.
 ```java
 int result = mHtcWalletSdkManager.unregister(wallet_name, sha256, unique_id);
 ```
-To prevent Trust Zone blocked UI thread, the developer must call this API in background thread.
-## 3.16 De-Initialize
-Release all resources which allocated by ZKMA, and all ZKMA methods will not be executed anymore.
+To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
+
+## 3.16 De-Initializing
+
+This function releases all resources which allocated by ZKMA, and no future ZKMA functions will be executed.
+
 ```java
 int result = mHtcWalletSdkManager.deinit();
 ```
 ## 3.17 Error Handling
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The developer can get the error code from the returned value. If any error code occurred, ZKMA will check and handle it by three types. The first type can be ignored since it is just a normal behavior, like E_TEEKM_UI_BACK, E_TEEKM_UI_CANCEL and so on. The second type is silent error type will not show any UI prompt by ZKMA since this silent error required App handle without ZKMA error prompt, like E_TEEKM_SEED_NOT_FOUND, E_TEEKM_TIME_TIMEOUT, E_SDK_ROM_SERVICE_TOO_OLD, E_SDK_ROM_TZAPI_TOO_OLD and so on. If the error code is excepted the listed in type1 and type2 both, ZKMA will handle it by ZKMA’s generic error dialog on the screen.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Error codes are delivered by return values, and are handled by ZKMA in three different types. Type1 refers to a normal behavior, like E_TEEKM_UI_BACK, E_TEEKM_UI_CANCEL and so on, and can be safely ignored. Type2 is a silent error, and will not show any UI prompt by ZKMA, and apps are required to handle this without a ZKMA error prompt, such as E_TEEKM_SEED_NOT_FOUND, E_TEEKM_TIME_TIMEOUT, E_SDK_ROM_SERVICE_TOO_OLD, E_SDK_ROM_TZAPI_TOO_OLD and so on. If the error code is neither type1 nor type2, ZKMA will handle it through the default error dialog on the screen.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/14.png" align="middle" width="700"></p>
    <p align="center"> <b>
-   Figure 14. Default error dialogs if an error detected by ZKMA</b></p>
+   Figure 14. Default error dialogs if an error is detected by ZKMA</b></p>
    
-All error code is defined in RESULT.java and can be found its meaning by name.
-## 3.18 Sign Message
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMA supports the message signing. If message contains non-ascii character, TUI showing hex data instead of the readable string
+All error codes are defined in RESULT.java and are named accordingly.
+
+## 3.18 Signing a Message
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZKMS supports message signing. If a message contains non-ASCII characters, the Trusted UI will show hex data instead of a readable string.
+   
 ```java
 int result = mHtcWalletSdkManager.signMessage(unique_id, coin_type, strJson, ByteArrayHolder);
 ```
@@ -670,11 +701,11 @@ int result = mHtcWalletSdkManager.signMessage(unique_id, coin_type, strJson, Byt
 
 }
 ```
-Basically, a message data in JSON should contain version and data tags.
+Message data in JSON should contain version and data tags.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/15.png" align="middle" width="700"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/15.png" align="middle" width="280"></p>
    <p align="center"> <b>
-   Figure 15. Show the security UI for user to confirm the signing message operation</b></p>
+   Figure 15. Trusted UI message signing confirmation</b></p>
    
 # 4. Demo  
 This is a simple demo for API usage.  
