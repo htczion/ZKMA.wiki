@@ -547,6 +547,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the Ethereum ERC20 Trusted UI, the parameters of extra tag can be used for customizing the icons, background color, token name, full display name of token, and number of decimal places for the Trusted UI. The example below illustrates the extra tag with JSON data that will display corresponding content in the Trusted UI.
 ```js
+// A Ethereum Cash(ETH) JSON sample for ERC20
 {
 
    "path":"m\/44'\/60'\/0'\/0\/0",
@@ -631,6 +632,7 @@ contract ERC20Interface {
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC721, the parameters of extra tag can be used to customize the icon and the full name of ERC721 token in the Trusted UI. Unlike ERC20, the erc_flag and erc20_symbol for the ERC721 tag can’t be used for customization. For the Trusted UI, erc_flag must be set to “721” and erc20_symbol must be set to "ERC-721". The following example demonstrates parameters in JSON format corresponding to the Trusted UI output in the figure below.
 ```js
+// A Ethereum Cash(ETH) JSON sample for ERC721
 {
 
    "path": "m/44'/60'/0'/0/0",
@@ -673,7 +675,121 @@ contract ERC20Interface {
    Figure 10. Trusted UI for signing an ERC721 transaction </b></p>
    
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC721 smart contract methods](http://erc721.org/), ZKMA only supports the ERC20 transfer method now. For data formats not supported by ZKMA, the Trusted UI signature screen shows an unknown method with raw HEX data for the user to confirm.
-   
+
+**Signing a transaction for BNB send:**
+```js
+// BNB send
+{
+  "path": "m/44'/714'/0'/0/0",
+  "type": "send",
+  "fee": "37500",
+  "bnb": {
+    "account_number":"147862",
+    "chain_id":"Binance-Chain-Tigris",
+    "data":null,
+    "memo":"0to1",
+    "msgs":[
+      {
+        "inputs":[
+          {
+            "address":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+            "coins":[
+              {
+                "amount":10000000,
+                "denom":"BNB"
+              }
+            ]
+          }
+        ],
+        "outputs":[
+          {
+            "address":"bnb1rd6sm3msuskvac59du4ms7z2777smvk4rknzdf",
+            "coins":[
+              {
+                "amount":10000000,
+                "denom":"BNB"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sequence":"1",
+    "source":"2"
+  }
+}
+```
+
+**Signing a transaction for BNB buy order:**
+```js
+// BNB buy order
+{
+	"path": "m/44'/714'/0'/0/0",
+	"type": "order",
+	"fee": "0",
+    "bnb": {
+		"account_number":"147862",
+		"chain_id":"Binance-Chain-Tigris",
+		"data":null,
+		"memo":"",
+		"msgs":[
+			{
+				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-3",
+				"ordertype":2,
+				"price":341124,
+				"quantity":200000000,
+				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+				"side":1,
+				"symbol":"LTO-BDF_BNB",
+				"timeinforce":3
+			}
+		],
+		"sequence":"2",
+		"source":"0"
+	},
+	"extra": {
+		"displayname": "HAWK TOKEN",
+		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
+	}
+}
+
+```
+
+**Signing a transaction for BNB sell order:**
+```js
+// BNB sell order
+{
+	"path": "m/44'/714'/0'/0/0",
+	"type": "order",
+	"fee": "0",
+    "bnb": {
+		"account_number":"147862",
+		"chain_id":"Binance-Chain-Tigris",
+		"data":null,
+		"memo":"",
+		"msgs":[
+			{
+				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-4",
+				"ordertype":2,
+				"price":309825,
+				"quantity":100000000,
+				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+				"side":2,
+				"symbol":"LTO-BDF_BNB",
+				"timeinforce":3
+			}
+		],
+		"sequence":"3",
+		"source":"2"
+	},
+	"extra": {
+		"displayname": "HAWK TOKEN",
+		"dst_icon": "**<144*144 png image file raw data converted as HEX string>**"
+	}
+}
+
+```
+
 ## 3.12  Clearing the current seed from your wallet
 
 
