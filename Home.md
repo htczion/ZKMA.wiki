@@ -577,7 +577,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
    "extra": {
 
-        "erc20_icon": "**<144*144 png image file raw data converted as HEX string>**",
+        "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
 
         "erc20_symbol": "HAK",
 
@@ -591,7 +591,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 ```
 The parameters of extra tag are specific as:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data. The icon should be in PNG format, and no larger than 144 X 144 pixels. Must be converted to HEX String before being passed to the JSON field.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data. The icon should be in PNG format, and no larger than 146x146(Exodus) or 72x72(Breeze2) pixels. Must be converted to HEX String before being passed to the JSON field.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_symbol: ERC20 token name
 
@@ -659,7 +659,7 @@ contract ERC20Interface {
 
    "extra": {
 
-        "erc20_icon": "**<144*144 png image file raw data converted as HEX string>**",
+        "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
 
         "erc20_symbol": "ERC-721",
 
