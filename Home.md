@@ -539,7 +539,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/all_signTransaction.png" align="middle" width="700"></p>
     <p align="center"> <b>
-   Figure 8. Show the security UI for sign a transaction with BTC/LTC/ETH coin type </b></p>
+   Figure 8. Show the security UI for sign a transaction by coin type </b></p>
    
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
