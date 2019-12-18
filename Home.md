@@ -709,7 +709,7 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 ## 3.14 Passcode confirmation
 confirmPIN() can be used to prompt for passcode confirmation at any time through the Trusted UI.
 ```java
-int result = mZKMA.confirmPIN(unique_id, resId = 3);
+int result = mZKMA.confirmPIN(unique_id, resId = 0);
 ```
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/13.png" align="middle" width="280"></p>
    <p align="center"> <b>
