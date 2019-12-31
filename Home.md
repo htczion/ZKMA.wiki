@@ -301,210 +301,183 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
     int result = mZKMA.signTransaction(unique_id, coin_type, rates, strJson, byteArrayHolder);
 
     // a byte array holder to receive the transaction data
-    
-    public class ByteArrayHolder {
-    
-       private static final int DEFAULT_ARRAY_SIZE = 2*1024; // 2KB
-    
-       public byte[] byteArray;
-    
-       public long receivedLength;
-    
-       public ByteArrayHolder() {
-    
-           byteArray = new byte[DEFAULT_ARRAY_SIZE];
-    
-           receivedLength = 0;
-    
-        }
-    
+public class ByteArrayHolderParcel implements Parcelable {
+    private static final int DEFAULT_ARRAY_SIZE = 2 * 1024; // 2KB
+    public int receivedLength;
+    public byte[] byteArray;
+
+    public ByteArrayHolderParcel() {
+        receivedLength = 0;
+        byteArray = new byte[DEFAULT_ARRAY_SIZE];
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        out.writeInt(receivedLength);
+        out.writeByteArray(byteArray);
+    }
+
+    private ByteArrayHolderParcel(Parcel in) {
+        readFromParcel(in);
+    }
+
+    protected void readFromParcel(Parcel in) {
+        try {
+            receivedLength = in.readInt();
+            byteArray = new byte[receivedLength];
+            in.readByteArray(byteArray);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Implementation of Parcelable
+    public static final Creator<ByteArrayHolderParcel> CREATOR = new Creator<ByteArrayHolderParcel>() {
+        public ByteArrayHolderParcel createFromParcel(Parcel in) {
+            return new ByteArrayHolderParcel(in);
+        }
+
+        public ByteArrayHolderParcel[] newArray(int size) {
+            return new ByteArrayHolderParcel[size];
+        }
+    };
+}
 ```
 
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
-```js
+### 3.11.1 JSON format
+JSON field definitions are set by each coin type.
+In case of Bitcoin, JSON format is as follows:
+```java
     // A bitcoin JSON sample
-    
     {
-    
            "tx_version": "01",
-    
            "tx_inputs_count": "01",
-    
            "tx_inputs": [
-    
             {
-    
                "path": "m/44'/0'/0'/0/0",
-    
                "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
-    
                "tx_index": "00",
-    
                "scriptSig": "4104e0bf225f8998c7e3dc99899ce2f08d87969ee1bdc0f0759941134f375fd1e8eecba4db44e3f76dce7fd16262c2ca9e93628eafde3d5a6ffa99ae13e74bbc54f6ac",
-    
                "sequence": "ffffffff",
-    
                "amount": "e86f7932"
-    
               }
-    
              ],
-    
              "tx_outputs_count": "01",
-    
              "tx_outputs": [
-    
               {
-    
                "amount": "48bc4631",
-    
                "address": "3P14159f73E4gFr7JterCCQh9QjiTjiZrG"
-    
               }
              ],
-
              "tx_changes_count": "01",
-    
              "tx_changes": [
-    
                  {
-    
                      "path": "m/44'/0'/0'/0/0",
-    
                      "amount": "002d3101"
-    
                  }
-    
               ],
-    
               "lock_time": "1234"
-    
     }
    ```
-   ```js
+The Transaction Fee will be calculated automatically by the formula as follows:
+```
+Fee = tx_inputs.amount - tx_outputs.amount - tx_changes.amount
+```
+### 3.11.2 JSON format examples:
+### A. BitCoin:  
+   ```java
     // A litecoin JSON sample
-    
     {
-    
           "tx_version": "01",
-    
           "tx_inputs_count": "01",
-    
           "tx_inputs": [
-    
             {
-    
              "path": "m/44'/02'/0'/0/0",
-    
              "tx_id": "9c6700b994e811bc6c4ca6c83a3776fafa4f720f06a2240d3efb451791aa7b8b",
-    
              "tx_index": "00",
-    
              "scriptSig": "76a914feb5f43851477b22f68db0523351c4debbc67a7588ac",
-    
              "sequence": "ffffffff",
-    
              "amount": "e86f7932"
-    
             }
-    
           ],
-    
     "tx_outputs_count": "01",
-    
          "tx_outputs": [
-    
           {
-    
                "amount": "48bc4631",
-    
                "address": "n4jjuARyw1nnHhta1fR5khPFS5i1BDakX6"
-    
           }
-    
          ],
-    
     "tx_changes_count": "01",
-    
       "tx_changes": [
-    
        {
-    
          "path": "m/44'/02'/0'/0/0",
-    
          "amount": "002d3101"
-    
        }
-    
       ],
-    
     "lock_time": "00"
-    
     }
-    
    ```
-   ```js
+### B. Litecoin:  
+   ```java
     // A ethereum JSON sample
-    
     {
-    
       "path": "m/44'/60'/0'/0/0",
-    
          "tx": {
-    
            "nonce": "01",
-    
            "gas_price": "09184e72a000",
-    
            "gas_limit": "493e0",
-    
            "to": "d8A7297522A2e30bE59f66e8CB2B06c89a50490c",
-    
            "value": "38d7ea4c68000",
-    
            "erc_flag": "0",
-    
-          "data": "",
-    
+           "data": "",
            "chain_id": "04"
-    
          }
-    
     }
-    
    ```
-   ```js
-    // A Ethereum ERC20 JSON sample
     
+### C. Ethereum:  
+```java
+    // A ethereum JSON sample
     {
-    
-       "path": "m/44'/60'/0'/0/0",
-    
-         "tx": {
-    
-             "nonce": "04",
-    
-             "gas_price": "0165a0bc00",
-    
-             "gas_limit": "928a",
-    
-             "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
-    
-             "value": "",
-    
-             "erc_flag": "20",
-    
-             "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
-    
-             "chain_id": "04"
-    
-          }
-    
+        "path": "m/44'/60'/0'/0/0",
+        "tx": {
+            "nonce": "01",
+            "gas_price": "09184e72a000",
+            "gas_limit": "493e0",
+            "to": "d8A7297522A2e30bE59f66e8CB2B06c89a50490c",
+            "value": "38d7ea4c68000",
+            "erc_flag": "0",
+            "data": "",
+            "chain_id": "04"
+        }
     }
 ```
-```js
+
+   ```java
+    // A Ethereum ERC20 JSON sample
+    {
+       "path": "m/44'/60'/0'/0/0",
+         "tx": {
+             "nonce": "04",
+             "gas_price": "0165a0bc00",
+             "gas_limit": "928a",
+             "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
+             "value": "",
+             "erc_flag": "20",
+             "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
+             "chain_id": "04"
+          }
+    }
+```
+### D. Bitcoin Cash(BCH):  
+```java
 // A Bitcoin Cash(BCH) JSON sample
 {
   "tx_version": "02",
@@ -536,6 +509,8 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
   "lock_time": "0"
 }
 ```
+
+### E. Binance Coin(BNB):  
 **Signing transaction for BNB send:**
 ```js
 // BNB send
