@@ -536,6 +536,117 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
   "lock_time": "0"
 }
 ```
+**Signing transaction for BNB send:**
+```js
+// BNB send
+{
+  "path": "m/44'/714'/0'/0/0",
+  "type": "send",
+  "fee": "37500",
+  "bnb": {
+    "account_number":"147862",
+    "chain_id":"Binance-Chain-Tigris",
+    "data":null,
+    "memo":"0to1",
+    "msgs":[
+      {
+        "inputs":[
+          {
+            "address":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+            "coins":[
+              {
+                "amount":10000000,
+                "denom":"BNB"
+              }
+            ]
+          }
+        ],
+        "outputs":[
+          {
+            "address":"bnb1rd6sm3msuskvac59du4ms7z2777smvk4rknzdf",
+            "coins":[
+              {
+                "amount":10000000,
+                "denom":"BNB"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sequence":"1",
+    "source":"2"
+  }
+}
+```
+**Signing transaction for BNB buy order:**
+```js
+// BNB buy order
+{
+	"path": "m/44'/714'/0'/0/0",
+	"type": "order",
+	"fee": "0",
+    "bnb": {
+		"account_number":"147862",
+		"chain_id":"Binance-Chain-Tigris",
+		"data":null,
+		"memo":"",
+		"msgs":[
+			{
+				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-3",
+				"ordertype":2,
+				"price":341124,
+				"quantity":200000000,
+				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+				"side":1,
+				"symbol":"LTO-BDF_BNB",
+				"timeinforce":3
+			}
+		],
+		"sequence":"2",
+		"source":"0"
+	},
+	"extra": {
+		"displayname": "HAWK TOKEN",
+		"dst_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**"
+	}
+}
+
+```
+**Signing transaction for BNB sell order:**
+```js
+// BNB sell order
+{
+	"path": "m/44'/714'/0'/0/0",
+	"type": "order",
+	"fee": "0",
+    "bnb": {
+		"account_number":"147862",
+		"chain_id":"Binance-Chain-Tigris",
+		"data":null,
+		"memo":"",
+		"msgs":[
+			{
+				"id":"FD1818094FC7AE7B2F46B68706C3B117B1E83860-4",
+				"ordertype":2,
+				"price":309825,
+				"quantity":100000000,
+				"sender":"bnb1l5vpsz20c7h8kt6xk6rsdsa3z7c7swrqq6ze04",
+				"side":2,
+				"symbol":"LTO-BDF_BNB",
+				"timeinforce":3
+			}
+		],
+		"sequence":"3",
+		"source":"2"
+	},
+	"extra": {
+		"displayname": "HAWK TOKEN",
+		"dst_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**"
+	}
+}
+
+```
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/all_signTransaction.png" align="middle" width="700"></p>
     <p align="center"> <b>
