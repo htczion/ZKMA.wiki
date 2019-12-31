@@ -459,6 +459,91 @@ Fee = tx_inputs.amount - tx_outputs.amount - tx_changes.amount
           }
     }
 ```
+**Signing a transaction for Ethereum ERC20:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the Ethereum ERC20 Trusted UI, the parameters of extra tag can be used for customizing the icons, background color, token name, full display name of token, and number of decimal places for the Trusted UI. The example below illustrates the extra tag with JSON data that will display corresponding content in the Trusted UI.
+```java
+// A Ethereum Cash(ETH) JSON sample for ERC20
+{
+   "path":"m\/44'\/60'\/0'\/0\/0",
+     "tx":{
+        "nonce":"5",
+        "gas_price":"12a05f200",
+        "gas_limit":"5d82",
+        "to":"0d8775f648430679a709e98d2b0cb6250d2887ef",
+        "value":"",
+        "erc_flag":"20",
+"data":"a9059cbb000000000000000000000000c24c375a77baf82750c46f1c76c809d5ad4c6769000000000000000000000000000000000000000000000003db72f26a08530000",
+        "chain_id":"1"
+     },
+"currency":"USD",
+   "extra": {
+        "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
+        "erc20_symbol": "HAK",
+        "erc20_displayname": "HAWK_TOKEN",
+        "erc20_decimal": "18"
+   }
+}
+```
+The parameters of extra tag are specific as:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data. The icon should be in PNG format, and no larger than 146x146(Exodus) or 72x72(Breeze2) pixels. Must be converted to HEX String before being passed to the JSON field.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_symbol: ERC20 token name
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_displayname: full display name of ERC20 token
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_decimal: Number of decimal places to display. The correct number of decimal places for the target token is required. All tokens have their own specifications for decimal places.
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/9.png" align="middle" width="280"></p>
+    <p align="center"> <b>
+   Figure 9. Show the security UI with ERC20 extra tag for sign a transaction </b></p>
+   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC20 smart contract methods](https://theethereum.wiki/w/index.php/ERC20_Token_Standard), ZKMA supports the ERC20 transfer function with data parsing. For other functions, the trusted UI will show an unknown function with raw HEX data for user confirmation.
+```js
+contract ERC20Interface {
+    function totalSupply() public view returns (uint);
+    function balanceOf(address tokenOwner) public view returns (uint balance);
+    function allowance(address tokenOwner, address spender) public view returns (uint remaining);
+    function transfer(address to, uint tokens) public returns (bool success); // ZKMA support it now.
+    function approve(address spender, uint tokens) public returns (bool success);
+    function transferFrom(address from, address to, uint tokens) public returns (bool success);
+
+    event Transfer(address indexed from, address indexed to, uint tokens);
+    event Approval(address indexed tokenOwner, address indexed spender, uint tokens);
+}
+```
+**Signing Ethereum ERC721 transactions:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC721, the parameters of extra tag can be used to customize the icon and the full name of ERC721 token in the Trusted UI. Unlike ERC20, the erc_flag and erc20_symbol for the ERC721 tag can’t be used for customization. For the Trusted UI, erc_flag must be set to “721” and erc20_symbol must be set to "ERC-721". The following example demonstrates parameters in JSON format corresponding to the Trusted UI output in the figure below.
+```js
+// A Ethereum Cash(ETH) JSON sample for ERC721
+{
+   "path": "m/44'/60'/0'/0/0",
+     "tx" : {
+        "nonce": "04",
+        "gas_price": "0165a0bc00",
+        "gas_limit": "493e0",
+        "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
+        "value": "",
+        "erc_flag": "721",
+        "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
+        "chain_id": "03"
+     },
+   "extra": {
+        "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
+        "erc20_symbol": "ERC-721",
+        "erc20_displayname": "Crypto Kitties"
+   }
+}
+```
+
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/10.png" align="middle" width="280"></p>
+    <p align="center"> <b>
+   Figure 10. Trusted UI for signing an ERC721 transaction </b></p>
+   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC721 smart contract methods](http://erc721.org/), ZKMA only supports the ERC20 transfer method now. For data formats not supported by ZKMA, the Trusted UI signature screen shows an unknown method with raw HEX data for the user to confirm
+
 ### D. Bitcoin Cash(BCH):  
 ```java
 // A Bitcoin Cash(BCH) JSON sample
@@ -605,90 +690,6 @@ Fee = tx_inputs.amount - tx_outputs.amount - tx_changes.amount
 }
 
 ```
-**Signing a transaction for Ethereum ERC20:**
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the Ethereum ERC20 Trusted UI, the parameters of extra tag can be used for customizing the icons, background color, token name, full display name of token, and number of decimal places for the Trusted UI. The example below illustrates the extra tag with JSON data that will display corresponding content in the Trusted UI.
-```java
-// A Ethereum Cash(ETH) JSON sample for ERC20
-{
-   "path":"m\/44'\/60'\/0'\/0\/0",
-     "tx":{
-        "nonce":"5",
-        "gas_price":"12a05f200",
-        "gas_limit":"5d82",
-        "to":"0d8775f648430679a709e98d2b0cb6250d2887ef",
-        "value":"",
-        "erc_flag":"20",
-"data":"a9059cbb000000000000000000000000c24c375a77baf82750c46f1c76c809d5ad4c6769000000000000000000000000000000000000000000000003db72f26a08530000",
-        "chain_id":"1"
-     },
-"currency":"USD",
-   "extra": {
-        "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
-        "erc20_symbol": "HAK",
-        "erc20_displayname": "HAWK_TOKEN",
-        "erc20_decimal": "18"
-   }
-}
-```
-The parameters of extra tag are specific as:
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_icon: ERC20 Token icon binary data. The icon should be in PNG format, and no larger than 146x146(Exodus) or 72x72(Breeze2) pixels. Must be converted to HEX String before being passed to the JSON field.
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_symbol: ERC20 token name
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_displayname: full display name of ERC20 token
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erc20_decimal: Number of decimal places to display. The correct number of decimal places for the target token is required. All tokens have their own specifications for decimal places.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/9.png" align="middle" width="280"></p>
-    <p align="center"> <b>
-   Figure 9. Show the security UI with ERC20 extra tag for sign a transaction </b></p>
-   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC20 smart contract methods](https://theethereum.wiki/w/index.php/ERC20_Token_Standard), ZKMA supports the ERC20 transfer function with data parsing. For other functions, the trusted UI will show an unknown function with raw HEX data for user confirmation.
-```js
-contract ERC20Interface {
-    function totalSupply() public view returns (uint);
-    function balanceOf(address tokenOwner) public view returns (uint balance);
-    function allowance(address tokenOwner, address spender) public view returns (uint remaining);
-    function transfer(address to, uint tokens) public returns (bool success); // ZKMA support it now.
-    function approve(address spender, uint tokens) public returns (bool success);
-    function transferFrom(address from, address to, uint tokens) public returns (bool success);
-
-    event Transfer(address indexed from, address indexed to, uint tokens);
-    event Approval(address indexed tokenOwner, address indexed spender, uint tokens);
-}
-```
-**Signing Ethereum ERC721 transactions:**
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum ERC721, the parameters of extra tag can be used to customize the icon and the full name of ERC721 token in the Trusted UI. Unlike ERC20, the erc_flag and erc20_symbol for the ERC721 tag can’t be used for customization. For the Trusted UI, erc_flag must be set to “721” and erc20_symbol must be set to "ERC-721". The following example demonstrates parameters in JSON format corresponding to the Trusted UI output in the figure below.
-```js
-// A Ethereum Cash(ETH) JSON sample for ERC721
-{
-   "path": "m/44'/60'/0'/0/0",
-     "tx" : {
-        "nonce": "04",
-        "gas_price": "0165a0bc00",
-        "gas_limit": "493e0",
-        "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
-        "value": "",
-        "erc_flag": "721",
-        "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
-        "chain_id": "03"
-     },
-   "extra": {
-        "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
-        "erc20_symbol": "ERC-721",
-        "erc20_displayname": "Crypto Kitties"
-   }
-}
-```
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/10.png" align="middle" width="280"></p>
-    <p align="center"> <b>
-   Figure 10. Trusted UI for signing an ERC721 transaction </b></p>
-   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC721 smart contract methods](http://erc721.org/), ZKMA only supports the ERC20 transfer method now. For data formats not supported by ZKMA, the Trusted UI signature screen shows an unknown method with raw HEX data for the user to confirm
 
 ## 3.12  Clearing the current seed from your wallet
 
