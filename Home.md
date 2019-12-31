@@ -71,33 +71,19 @@ HtcWalletSdkManager mZKMA = HtcWalletSdkManager.getInstance();
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Initialization prepares all resources and verifies that API function calls work correctly. For example, RESULT.E_SDK_SERVICE_TOO_OLD during initialization means the system service is too old to run, and to prompt the user to do a ROM update. Otherwise all APIs will return a failure or RuntimeException.
 ```java
   mZKMA = HtcWalletSdkManager.getInstance();
-
   int result = mZKMA.init(getApplicationContext());
-
   switch (result) {
-
     case RESULT.E_SDK_ROM_SERVICE_TOO_OLD:
-
     case RESULT.E_SDK_ROM_TZAPI_TOO_OLD:
-
       // App should prompt the user to update ROM
-
       showUpdateDialog(mActivity, "PLEASE UPDATE YOUR SYSTEM");
-
       break;
-
     case RESULT.E_TEEKM_TAMPERED:
-
       // App should prompt the user it’s rooted device
-
       showUpdateDialog(mActivity, "SDK can't support Rooted device");
-
       break;
-
     default:
-
       Log.w(TAG, "init() result="+intValue);
-
 }
 ```
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
