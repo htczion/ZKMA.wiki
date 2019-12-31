@@ -275,19 +275,12 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 
 ```java
     // A holder for store your key
-    
     PublicKeyHolder sendPublicKeyHolder, receivePublicKeyHolder;
-    
     // You can get a public key for send or receive purpose, index can be increased by SDK or parameter.
-    
     // coin_type: 0=BitCoin, 2=LiteCoin, 60=Ethereum, 145=Bitcoin Cash(BCH)
-    
     sendPublicKeyHolder = mZKMA.getSendPublicKey(unique_id, coin_type);
-    
     sendPublicKeyHolder = mZKMA.getSendPublicKey(unique_id, coin_type, keyIdx);
-    
     receivePublicKeyHolder = mZKMA.getReceivePublicKey(unique_id, coin_type);
-    
     receivePublicKeyHolder = mZKMA.getReceivePublicKey(unique_id, coin_type, keyIdx);
 ```
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
@@ -632,47 +625,27 @@ To prevent the blocked Trust Zone UI thread, the developer must call this API in
 **Signing a transaction for Ethereum ERC20:**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the Ethereum ERC20 Trusted UI, the parameters of extra tag can be used for customizing the icons, background color, token name, full display name of token, and number of decimal places for the Trusted UI. The example below illustrates the extra tag with JSON data that will display corresponding content in the Trusted UI.
-```js
+```java
 // A Ethereum Cash(ETH) JSON sample for ERC20
 {
-
    "path":"m\/44'\/60'\/0'\/0\/0",
-
      "tx":{
-
         "nonce":"5",
-
         "gas_price":"12a05f200",
-
         "gas_limit":"5d82",
-
         "to":"0d8775f648430679a709e98d2b0cb6250d2887ef",
-
         "value":"",
-
         "erc_flag":"20",
-
-        "data":"a9059cbb000000000000000000000000c24c375a77baf82750c46f1c76c809d5ad4c6769000000000000000000000000000000000000000000000003db72f26a08530000",
-
+"data":"a9059cbb000000000000000000000000c24c375a77baf82750c46f1c76c809d5ad4c6769000000000000000000000000000000000000000000000003db72f26a08530000",
         "chain_id":"1"
-
      },
-
 "currency":"USD",
-
-
    "extra": {
-
         "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
-
         "erc20_symbol": "HAK",
-
         "erc20_displayname": "HAWK_TOKEN",
-
         "erc20_decimal": "18"
-
    }
-
 }
 ```
 The parameters of extra tag are specific as:
@@ -692,26 +665,15 @@ The parameters of extra tag are specific as:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Ethereum [ERC20 smart contract methods](https://theethereum.wiki/w/index.php/ERC20_Token_Standard), ZKMA supports the ERC20 transfer function with data parsing. For other functions, the trusted UI will show an unknown function with raw HEX data for user confirmation.
 ```js
 contract ERC20Interface {
-
     function totalSupply() public view returns (uint);
-
     function balanceOf(address tokenOwner) public view returns (uint balance);
-
     function allowance(address tokenOwner, address spender) public view returns (uint remaining);
-
     function transfer(address to, uint tokens) public returns (bool success); // ZKMA support it now.
-
     function approve(address spender, uint tokens) public returns (bool success);
-
     function transferFrom(address from, address to, uint tokens) public returns (bool success);
 
-  
-  
-
     event Transfer(address indexed from, address indexed to, uint tokens);
-
     event Approval(address indexed tokenOwner, address indexed spender, uint tokens);
-
 }
 ```
 **Signing Ethereum ERC721 transactions:**
@@ -720,39 +682,22 @@ contract ERC20Interface {
 ```js
 // A Ethereum Cash(ETH) JSON sample for ERC721
 {
-
    "path": "m/44'/60'/0'/0/0",
-
      "tx" : {
-
         "nonce": "04",
-
         "gas_price": "0165a0bc00",
-
         "gas_limit": "493e0",
-
         "to": "B8c77482e45F1F44dE1745F52C74426C631bDD52",
-
         "value": "",
-
         "erc_flag": "721",
-
         "data": "a9059cbb00000000000000000000000058a61a7144c8c7545794447a9a3e9a3d56066c200000000000000000000000000000000000000000000000001bc16d674ec80000",
-
         "chain_id": "03"
-
      },
-
    "extra": {
-
         "erc20_icon": "**<146*146(Exodus) or 72*72(Breeze2) png image file raw data converted as HEX string>**",
-
         "erc20_symbol": "ERC-721",
-
         "erc20_displayname": "Crypto Kitties"
-
    }
-
 }
 ```
 
@@ -834,19 +779,13 @@ int result = mZKMA.signMessage(unique_id, coin_type, strJson, ByteArrayHolder);
 ```
 ### A. Ethereum coin
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A Ethereum sample JSON message format for signing, the data field in JSON can only support ASCII string. In the sample JSON data field, “48656c6c6f” is HEX string data of “Hello”. In other word, you must convert your ASCII string to HEX string data first, then put it into the data TAG for composing the input strJson parameter. About version TAG, this is implemented by [EIP191](https://eips.ethereum.org/EIPS/eip-191) and must set to 0x45.
-```js
+```java
 {
-
    "path": "m/44'/60'/0'/0/0",
-
-     "message" : {
-
-        "version": "45",
-
-        "data": "48656c6c6f"
-
-     }
-
+   "message" : {
+      "version": "45",
+      "data": "48656c6c6f"
+   }
 }
 ```
 Message data in JSON should contain version and data tags.
