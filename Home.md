@@ -328,6 +328,10 @@ public class ByteArrayHolderParcel implements Parcelable {
 }
 ```
 
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/all_signTransaction.png" align="middle" width="700"></p>
+    <p align="center"> <b>
+   Figure 8. Show the security UI for sign a transaction by coin type </b></p>
+   
 To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
 
 ### 3.11.1 JSON format
@@ -601,13 +605,6 @@ Fee = tx_inputs.amount - tx_outputs.amount - tx_changes.amount
 }
 
 ```
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/htczion/ZKMA/image/all_signTransaction.png" align="middle" width="700"></p>
-    <p align="center"> <b>
-   Figure 8. Show the security UI for sign a transaction by coin type </b></p>
-   
-To prevent the blocked Trust Zone UI thread, the developer must call this API in a background thread.
-
 **Signing a transaction for Ethereum ERC20:**
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the Ethereum ERC20 Trusted UI, the parameters of extra tag can be used for customizing the icons, background color, token name, full display name of token, and number of decimal places for the Trusted UI. The example below illustrates the extra tag with JSON data that will display corresponding content in the Trusted UI.
